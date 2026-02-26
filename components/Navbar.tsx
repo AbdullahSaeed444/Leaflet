@@ -1,0 +1,46 @@
+import Link from "next/link"
+import { Button } from "@/components/ui/button" // Check your import path!
+import { HomeIcon, Sprout } from "lucide-react"
+import ModeToggle from "./ModeToggle"
+
+function Navbar() {
+  return (
+    <nav className="sticky top-0 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-50">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="flex items-center h-16 justify-between">
+          
+          {/* Logo */}
+          <div className="flex items-center">
+            <Link
+              href="/"
+              className="text-xl font-bold font-mono tracking-wider flex items-center gap-2"
+            >
+              <span>🌱</span> Leaflet
+            </Link>
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-4">
+            <Button variant="ghost" className="flex items-center gap-2" asChild>
+              <Link href="/plants">
+                <Sprout className="w-4 h-4" />
+                <span className="hidden lg:inline">Plants</span>
+              </Link>
+            </Button>
+
+            <Button variant="ghost" className="flex items-center gap-2" asChild>
+              <Link href="/">
+                <HomeIcon className="w-4 h-4" />
+                <span className="hidden lg:inline">Home</span>
+              </Link>
+            </Button>
+            <ModeToggle/>
+          </div>
+
+        </div> {/* Added missing closing div for the flex container */}
+      </div> {/* Added missing closing div for the max-width container */}
+    </nav>
+  )
+}
+
+export default Navbar
